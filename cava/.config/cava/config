@@ -1,0 +1,10 @@
+# cava with the pastel palette running bottom to top
+# everything else is left at cavas defaults, run cava -h or see the upstream example config for more
+[color]
+gradient = 1
+gradient_color_1 = '#FF9F8F'
+gradient_color_2 = '#FFB27A'
+gradient_color_3 = '#F2C14E'
+gradient_color_4 = '#BFD89B'
+gradient_color_5 = '#9CC7EE'
+gradient_color_6 = '#D6B8EE'

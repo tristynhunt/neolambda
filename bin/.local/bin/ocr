@@ -1,0 +1,12 @@
+#!/bin/bash
+# ocr
+# select part of the screen and copy the text in it
+hyprpicker -r -z >/dev/null 2>&1 &   # freezes the screen while you select
+freeze=$!
+trap 'kill $freeze 2>/dev/null' EXIT
+sleep .1
+geom=$(slurp 2>/dev/null) || exit 0
+text=$(grim -g "$geom" - | tesseract stdin stdout --oem 1 --psm 6 -l eng --dpi 300 -c preserve_interword_spaces=1 2>/dev/null)
+[[ -z $text ]] && { notify-send -u low "No text found"; exit 1; }
+printf '%s' "$text" | wl-copy
+notify-send -u low "Copied text to clipboard"

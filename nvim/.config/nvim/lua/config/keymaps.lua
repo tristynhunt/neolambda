@@ -1,0 +1,2 @@
+-- keymaps load on the verylazy event
+-- lazyvims defaults are here https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua

@@ -1,0 +1,10 @@
+#!/bin/bash
+# toggle-idle
+# stops or restarts hypridle, so the screensaver and on laptops the lock and suspend too
+if pgrep -x hypridle >/dev/null; then
+  pkill -x hypridle
+  notify-send -u low "Idle off" "No screensaver, screens stay on"
+else
+  setsid -f start-idle >/dev/null 2>&1
+  notify-send -u low "Idle on"
+fi

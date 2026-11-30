@@ -1,0 +1,11 @@
+# the desktop itself, only what the configs and scripts here actually use
+# apps arent in here, their themes get applied by neo-apps once you install them
+hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent hyprlock hypridle hyprsunset hyprpicker
+quickshell kitty upower
+pipewire pipewire-pulse pipewire-alsa wireplumber bluez bluez-utils
+gnome-keyring qt6-wayland qt6ct adw-gtk-theme adwaita-icon-theme
+ttf-nerd-fonts-symbols-mono noto-fonts noto-fonts-emoji
+wl-clipboard cliphist grim slurp satty gpu-screen-recorder tesseract tesseract-data-eng libnotify playerctl
+jq starship eza zoxide fzf bat fd fastfetch cava btop tmux
+impala bluetui wiremix superfile
+imv zathura zathura-pdf-mupdf xdg-user-dirs xdg-utils

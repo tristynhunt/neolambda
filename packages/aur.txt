@@ -1,0 +1,3 @@
+# from the aur through yay
+# the cursor and superfile as every app's file picker
+bibata-cursor-theme-bin xdg-desktop-portal-termfilechooser

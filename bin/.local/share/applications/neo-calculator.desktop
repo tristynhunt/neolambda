@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Comment=Scientific calculator, with hex, binary and octal
+Exec=qs ipc call calc toggle
+Icon=accessories-calculator
+Categories=Utility;Calculator;
+Keywords=calc;maths;math;hex;binary;
+Terminal=false

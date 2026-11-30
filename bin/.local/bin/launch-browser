@@ -1,0 +1,10 @@
+#!/bin/bash
+# launch-browser [--private] [url...]
+# opens waterfox or whatever browser you have installed
+for b in waterfox firefox chromium; do command -v "$b" >/dev/null && break; b=; done
+[ -n "$b" ] || exec notify-send "No browser installed" "yay -S waterfox-bin, then neo-apps themes it"
+if [[ ${1:-} == --private ]]; then
+	shift
+	[ "$b" = chromium ] && set -- --incognito "$@" || set -- --private-window "$@"
+fi
+exec setsid -f "$b" "$@"

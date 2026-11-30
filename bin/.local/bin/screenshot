@@ -1,0 +1,10 @@
+#!/bin/bash
+# screenshot region|window|output
+# saves to ~/Pictures/Screenshots and copies it too
+dir=~/Pictures/Screenshots; mkdir -p "$dir"
+file="$dir/$(date +%F_%H-%M-%S).png"
+case ${1:-region} in
+  region) geom=$(slurp) || exit 1; grim -g "$geom" - ;;
+  window) grim -g "$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')" - ;;
+  output) grim -o "$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')" - ;;
+esac | tee "$file" | wl-copy

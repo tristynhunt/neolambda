@@ -1,0 +1,13 @@
+#!/bin/bash
+# term-cwd
+# prints the folder the focused terminal is in, or home if theres nothing
+# kitty runs helper processes too so this looks for the newest child thats a shell
+pid=$(hyprctl activewindow -j | jq -r .pid)
+dir=
+for child in $(pgrep -P "$pid" 2>/dev/null); do
+	exe=$(readlink -f "/proc/$child/exe" 2>/dev/null)
+	grep -qxF "$exe" /etc/shells || continue
+	d=$(readlink -f "/proc/$child/cwd" 2>/dev/null)
+	[[ -d $d ]] && dir=$d
+done
+echo "${dir:-$HOME}"

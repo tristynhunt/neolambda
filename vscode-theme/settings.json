@@ -1,0 +1,60 @@
+{
+  "workbench.colorTheme": "Neo Brutal",
+  "editor.fontFamily": "'Maple Mono NF', monospace",
+  "editor.fontLigatures": true,
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": [
+          "comment",
+          "storage.modifier",
+          "variable.language"
+        ],
+        "settings": {
+          "fontStyle": "italic"
+        }
+      },
+      {
+        "scope": [
+          "storage.type",
+          "support.type.primitive",
+          "storage.type.built-in",
+          "variable.other.property",
+          "variable.other.object.property"
+        ],
+        "settings": {
+          "fontStyle": "italic"
+        }
+      },
+      {
+        "scope": [
+          "keyword",
+          "keyword.control",
+          "keyword.operator",
+          "keyword.other.new"
+        ],
+        "settings": {
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "scope": [
+          "variable.parameter",
+          "entity.name.variable.parameter"
+        ],
+        "settings": {
+          "fontStyle": "bold"
+        }
+      }
+    ]
+  },
+  "editor.minimap.enabled": false,
+  "editor.fontSize": 14,
+  "editor.lineHeight": 1.5,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.cursorBlinking": "smooth",
+  "editor.smoothScrolling": true,
+  "terminal.integrated.fontFamily": "'Maple Mono NF'",
+  "terminal.integrated.cursorBlinking": true,
+  "workbench.list.smoothScrolling": true
+}

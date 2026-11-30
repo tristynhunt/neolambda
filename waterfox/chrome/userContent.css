@@ -1,0 +1,60 @@
+/* neo for waterfoxs own pages like new tab, settings and add-ons, websites are left alone */
+
+@-moz-document url-prefix("about:"), url("about:home"), url("about:newtab") {
+  :root {
+    --in-content-page-background: #f0e6da !important;
+    --in-content-page-color: #1b1a19 !important;
+    --in-content-text-color: #1b1a19 !important;
+    --in-content-deemphasized-text: #7a6e66 !important;
+    --in-content-box-background: #fbf5ee !important;
+    --in-content-box-border-color: #1b1a19 !important;
+    --in-content-border-color: #1b1a19 !important;
+    --in-content-accent-color: #8d58b3 !important;
+    --in-content-link-color: #8d58b3 !important;
+    --in-content-primary-button-background: #d6b8ee !important;
+    --in-content-primary-button-background-hover: #c9a6e4 !important;
+    --in-content-primary-button-text-color: #1b1a19 !important;
+    --color-accent-primary: #8d58b3 !important;
+    --background-color-box: #fbf5ee !important;
+    --newtab-background-color: #f0e6da !important;
+    --newtab-background-color-secondary: #fbf5ee !important;
+    --newtab-text-primary-color: #1b1a19 !important;
+    --newtab-primary-action-background: #8d58b3 !important;
+  }
+
+  body,
+  input,
+  button,
+  select {
+    font-family: "Maple Mono NF", monospace !important;
+  }
+
+  /* new tab search box and shortcut tiles as cards */
+  .search-wrapper .search-handoff-button,
+  .search-inner-wrapper input,
+  .top-site-outer .tile {
+    border: 2px solid #1b1a19 !important;
+    border-radius: 10px !important;
+    box-shadow: 4px 4px 0 #1b1a19 !important;
+    background-color: #fbf5ee !important;
+  }
+
+  .top-site-outer .title {
+    font-style: italic;
+  }
+
+  /* settings and add-ons cards and buttons */
+  .card,
+  addon-card .card,
+  groupbox {
+    border: 2px solid #1b1a19 !important;
+    border-radius: 10px !important;
+    box-shadow: 4px 4px 0 #1b1a19 !important;
+  }
+
+  button.primary,
+  .primary:not(a) {
+    border: 2px solid #1b1a19 !important;
+    box-shadow: 3px 3px 0 #1b1a19 !important;
+  }
+}

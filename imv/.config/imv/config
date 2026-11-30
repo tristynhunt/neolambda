@@ -1,0 +1,8 @@
+# imv in the neo palette, press i for the info bar
+[options]
+background = F0E6DA
+overlay_font = Maple Mono NF:12
+overlay_text_color = 1B1A19
+overlay_background_color = D6B8EE
+overlay_background_alpha = ff
+overlay_position_bottom = true

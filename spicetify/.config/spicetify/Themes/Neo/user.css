@@ -1,0 +1,174 @@
+/* neo for spotify, cream panels with 2px ink borders and hard shadows and lilac accents
+   maple mono throughout with the cursive italic for secondary text */
+
+:root {
+  --neo-ink: #1b1a19;
+  --neo-paper: #fbf5ee;
+  --neo-cream: #f0e6da;
+  --neo-lilac: #d6b8ee;
+  --neo-radius: 10px;
+  --neo-border: 2px solid var(--neo-ink);
+  --neo-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+/* spotifys own design tokens pointed at the spicetify colour scheme */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-dark-theme .encore-bright-accent-set,
+.encore-light-theme,
+.encore-light-theme .encore-base-set {
+  --background-base: var(--spice-main) !important;
+  --background-highlight: var(--spice-highlight) !important;
+  --background-press: var(--spice-highlight-elevated) !important;
+  --background-elevated-base: var(--spice-main-elevated) !important;
+  --background-elevated-highlight: var(--spice-highlight) !important;
+  --background-tinted-base: var(--spice-highlight) !important;
+  --background-tinted-highlight: var(--spice-highlight-elevated) !important;
+  --text-base: var(--spice-text) !important;
+  --text-subdued: var(--spice-subtext) !important;
+  --text-bright-accent: var(--spice-button) !important;
+  --essential-base: var(--spice-text) !important;
+  --essential-subdued: var(--spice-subtext) !important;
+  --decorative-base: var(--spice-text) !important;
+  --decorative-subdued: var(--spice-misc) !important;
+}
+
+/* every element since spotifys text classes each set their own font */
+* {
+  font-family: "Maple Mono NF", monospace !important;
+}
+
+.encore-text-body-small,
+.main-trackList-rowSubTitle,
+.main-cardSubHeader,
+[data-encore-id="text"][class*="subdued"] {
+  font-style: italic;
+}
+
+/* the three main panels become tiles with some room between them */
+.Root__top-container {
+  gap: 14px !important;
+  padding: 12px 14px 14px !important;
+  background: var(--spice-main) !important;
+}
+
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar,
+.Root__now-playing-bar {
+  border: var(--neo-border) !important;
+  border-radius: var(--neo-radius) !important;
+  box-shadow: var(--neo-shadow) !important;
+  background: var(--neo-paper) !important;
+  overflow: hidden;
+}
+
+.Root__now-playing-bar {
+  margin-top: 4px;
+}
+
+/* cards */
+.main-card-card,
+.main-yourLibraryX-listItem [role="button"] {
+  border: var(--neo-border) !important;
+  border-radius: var(--neo-radius) !important;
+  box-shadow: var(--neo-shadow) !important;
+  background: var(--neo-cream) !important;
+  transition: transform 80ms, box-shadow 80ms;
+}
+
+.main-card-card:hover {
+  background: var(--neo-paper) !important;
+}
+
+.main-card-card:active {
+  transform: translate(4px, 4px);
+  box-shadow: none !important;
+}
+
+.main-card-card img,
+.main-cardImage-imageWrapper {
+  border-radius: 8px !important;
+  border: var(--neo-border);
+}
+
+/* play buttons are lilac with an ink outline and press into their shadow on click */
+[data-testid="play-button"],
+.main-playButton-PlayButton button,
+.main-playPauseButton-button {
+  background: var(--neo-lilac) !important;
+  color: var(--neo-ink) !important;
+  border: var(--neo-border) !important;
+  box-shadow: 3px 3px 0 var(--neo-ink) !important;
+}
+
+[data-testid="play-button"]:active,
+.main-playPauseButton-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none !important;
+}
+
+[data-testid="play-button"] svg,
+.main-playPauseButton-button svg {
+  fill: var(--neo-ink) !important;
+}
+
+/* progress and volume bars, chunky ink track with a lilac fill */
+.progress-bar {
+  --fg-color: var(--spice-button) !important;
+  --bg-color: var(--neo-cream) !important;
+}
+
+/* ring is a shadow not a border, a border would grow the track and push the handle off */
+.x-progressBar-progressBarBg {
+  box-shadow: 0 0 0 1.5px var(--neo-ink);
+  border-radius: 6px !important;
+}
+
+/* search box and chips */
+input[data-testid="search-input"],
+.x-searchInput-searchInputInput {
+  border: var(--neo-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0 var(--neo-ink) !important;
+  background: var(--neo-paper) !important;
+}
+
+.search-searchCategory-categoryGridItem,
+[role="checkbox"][class*="Chip"],
+button[class*="Chip"] {
+  border: var(--neo-border) !important;
+  border-radius: 999px !important;
+}
+
+/* selected rows and tabs */
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+  background: var(--neo-lilac) !important;
+}
+
+/* context menus and popovers, outline and shadow only go on the menu itself
+   spotifys tippy wrapper is made invisible or you get two outlines a few px apart */
+[data-tippy-root] > .tippy-box,
+#context-menu {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  filter: none !important;
+}
+
+.main-contextMenu-menu,
+.main-popover-popover {
+  border: var(--neo-border) !important;
+  border-radius: var(--neo-radius) !important;
+  box-shadow: 5px 5px 0 var(--neo-ink) !important;
+  background: var(--neo-paper) !important;
+  overflow: hidden !important;
+}
+
+/* scrollbars */
+::-webkit-scrollbar-thumb {
+  background: var(--neo-lilac) !important;
+  border: 2px solid var(--neo-ink) !important;
+  border-radius: 6px !important;
+}

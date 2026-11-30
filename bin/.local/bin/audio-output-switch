@@ -1,0 +1,13 @@
+#!/bin/bash
+# audio-output-switch
+# flips the default output to the next one thats actually plugged in
+mapfile -t sinks < <(pactl -f json list sinks | jq -r \
+  '.[] | select((.ports | length == 0) or any(.ports[]; .availability != "not available")) | .name')
+(( ${#sinks[@]} )) || { notify-send -u low "No audio outputs found"; exit 1; }
+cur=$(pactl get-default-sink)
+next=${sinks[0]}
+for i in "${!sinks[@]}"; do
+  [[ ${sinks[$i]} == "$cur" ]] && next=${sinks[$(( (i + 1) % ${#sinks[@]} ))]}
+done
+pactl set-default-sink "$next"
+notify-send -u low "Audio output" "$(pactl -f json list sinks | jq -r --arg n "$next" '.[] | select(.name == $n) | .description')"

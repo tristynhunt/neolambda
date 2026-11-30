@@ -1,0 +1,9 @@
+# open and save dialogs become superfile in a floating kitty
+# superfile-wrapper.sh next to this does the actual choosing
+[filechooser]
+cmd=superfile-wrapper.sh
+default_dir=$HOME
+env=TERMCMD='kitty --class tui-float --title "choose a file"'
+open_mode=suggested
+save_mode=last
+create_help_file=0

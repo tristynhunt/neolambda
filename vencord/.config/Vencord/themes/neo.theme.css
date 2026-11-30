@@ -1,0 +1,331 @@
+/**
+ * @name Neo
+ * @description cream, ink and lilac to match neolambda, maple mono with 2px ink borders and hard shadows
+ * @author tristynhunt
+ * @version 1.0.0
+ */
+
+:root,
+.theme-light,
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh {
+  /* type */
+  --font-primary: "Maple Mono NF", monospace;
+  --font-display: "Maple Mono NF", monospace;
+  --font-headline: "Maple Mono NF", monospace;
+  --font-code: "Maple Mono NF", monospace;
+
+  /* surfaces, server list darkest and chat lightest */
+  --background-base-lowest: #e6dacb;
+  --background-base-lower: #f0e6da;
+  --background-base-low: #fbf5ee;
+  --background-surface-high: #fbf5ee;
+  --background-surface-higher: #f0e6da;
+  --background-surface-highest: #e6dacb;
+  --background-primary: #fbf5ee;
+  --background-secondary: #f0e6da;
+  --background-secondary-alt: #e6dacb;
+  --background-tertiary: #e6dacb;
+  --background-floating: #fbf5ee;
+  --background-nested-floating: #f0e6da;
+  --background-accent: #d6b8ee;
+  --background-mod-subtle: rgba(27, 26, 25, 0.05);
+  --background-mod-normal: rgba(27, 26, 25, 0.08);
+  --background-mod-strong: rgba(27, 26, 25, 0.12);
+  --background-modifier-hover: rgba(27, 26, 25, 0.06);
+  --background-modifier-active: rgba(27, 26, 25, 0.1);
+  --background-modifier-selected: #d6b8ee;
+  --background-message-hover: rgba(27, 26, 25, 0.04);
+  --channeltextarea-background: #fbf5ee;
+  --modal-background: #fbf5ee;
+  --modal-footer-background: #f0e6da;
+  --input-background: #fbf5ee;
+  --chat-background: #fbf5ee;
+  --bg-overlay-chat: #fbf5ee;
+
+  /* text and controls */
+  --text-default: #1b1a19;
+  --text-normal: #1b1a19;
+  --text-strong: #1b1a19;
+  --text-muted: #7a6e66;
+  --text-link: #8d58b3;
+  --header-primary: #1b1a19;
+  --header-secondary: #5a504a;
+  --channels-default: #5a504a;
+  --interactive-normal: #5a504a;
+  --interactive-hover: #1b1a19;
+  --interactive-active: #1b1a19;
+  --interactive-muted: #a89b90;
+  --icon-default: #5a504a;
+  --icon-strong: #1b1a19;
+  --brand-500: #8d58b3;
+  --brand-560: #7a4a9e;
+  --brand-experiment: #8d58b3;
+  --mention-foreground: #1b1a19;
+  --mention-background: rgba(214, 184, 238, 0.45);
+  --info-warning-foreground: #b07d12;
+  --status-danger: #c4473a;
+  --status-positive: #5c8a3a;
+  --border-subtle: rgba(27, 26, 25, 0.25);
+  --border-faint: rgba(27, 26, 25, 0.15);
+  --border-normal: #1b1a19;
+  --border-strong: #1b1a19;
+  --scrollbar-thin-thumb: #d6b8ee;
+  --scrollbar-auto-thumb: #d6b8ee;
+  --scrollbar-auto-track: transparent;
+
+  /* generated from the variable names discords current css uses */
+  --app-frame-border: rgba(27, 26, 25, 0.25);
+  --background-base-low: #fbf5ee;
+  --background-base-lower: #f0e6da;
+  --background-base-lowest: #e6dacb;
+  --background-brand: #d6b8ee;
+  --background-code: #f0e6da;
+  --background-code-addition: rgba(191, 216, 155, 0.45);
+  --background-code-deletion: rgba(255, 159, 143, 0.35);
+  --background-feedback-critical: rgba(255, 159, 143, 0.35);
+  --background-feedback-info: rgba(156, 199, 238, 0.4);
+  --background-feedback-notification: #fbf5ee;
+  --background-feedback-positive: rgba(191, 216, 155, 0.45);
+  --background-feedback-warning: rgba(242, 193, 78, 0.3);
+  --background-gradient-app-frame: #fbf5ee;
+  --background-gradient-chat: #fbf5ee;
+  --background-gradient-higher: #fbf5ee;
+  --background-gradient-highest: #fbf5ee;
+  --background-gradient-lower: #fbf5ee;
+  --background-mod-muted: rgba(27, 26, 25, 0.05);
+  --background-mod-normal: rgba(27, 26, 25, 0.08);
+  --background-mod-strong: rgba(27, 26, 25, 0.12);
+  --background-mod-subtle: rgba(27, 26, 25, 0.05);
+  --background-scrim: rgba(27, 26, 25, 0.45);
+  --background-scrim-lightbox: rgba(27, 26, 25, 0.45);
+  --background-surface-high: #fbf5ee;
+  --background-surface-higher: #f0e6da;
+  --background-surface-highest: #e6dacb;
+  --border-focus: #8d58b3;
+  --border-muted: rgba(27, 26, 25, 0.15);
+  --border-normal: rgba(27, 26, 25, 0.35);
+  --border-strong: #1b1a19;
+  --border-subtle: rgba(27, 26, 25, 0.22);
+  --button-outline-brand-background-hover: #d6b8ee;
+  --button-outline-brand-border-active: #d6b8ee;
+  --button-outline-primary-text: #1b1a19;
+  --button--underline-color: #1b1a19;
+  --card-background-default: #fbf5ee;
+  --channels-default: #1b1a19;
+  --chat-background-default: #fbf5ee;
+  --control-connected-background-active: #d9cbba;
+  --control-connected-background-default: #f0e6da;
+  --control-connected-background-hover: #e6dacb;
+  --control-connected-border-active: #1b1a19;
+  --control-connected-border-default: #1b1a19;
+  --control-connected-border-hover: #1b1a19;
+  --control-connected-text-active: #1b1a19;
+  --control-connected-text-default: #1b1a19;
+  --control-connected-text-hover: #1b1a19;
+  --control-critical-primary-background-active: #e87a69;
+  --control-critical-primary-background-default: #ff9f8f;
+  --control-critical-primary-background-hover: #f58c7b;
+  --control-critical-primary-border-active: #c4473a;
+  --control-critical-primary-border-default: #c4473a;
+  --control-critical-primary-border-hover: #c4473a;
+  --control-critical-primary-icon-default: #1b1a19;
+  --control-critical-primary-text-active: #1b1a19;
+  --control-critical-primary-text-default: #1b1a19;
+  --control-critical-primary-text-hover: #1b1a19;
+  --control-critical-secondary-background-active: rgba(27, 26, 25, 0.06);
+  --control-critical-secondary-background-default: rgba(27, 26, 25, 0.06);
+  --control-critical-secondary-background-hover: rgba(27, 26, 25, 0.06);
+  --control-critical-secondary-border-active: #c4473a;
+  --control-critical-secondary-border-default: #c4473a;
+  --control-critical-secondary-border-hover: #c4473a;
+  --control-critical-secondary-text-active: #c4473a;
+  --control-critical-secondary-text-default: #c4473a;
+  --control-critical-secondary-text-hover: #c4473a;
+  --control-expressive-background-active: #d9cbba;
+  --control-expressive-background-default: #f0e6da;
+  --control-expressive-background-hover: #e6dacb;
+  --control-expressive-text-active: #1b1a19;
+  --control-expressive-text-default: #1b1a19;
+  --control-expressive-text-hover: #1b1a19;
+  --control-icon-only-background-active: rgba(27, 26, 25, 0.12);
+  --control-icon-only-background-hover: rgba(27, 26, 25, 0.08);
+  --control-icon-only-border-active: rgba(27, 26, 25, 0.3);
+  --control-icon-only-border-hover: rgba(27, 26, 25, 0.3);
+  --control-icon-only-icon-active: #1b1a19;
+  --control-icon-only-icon-default: #5a504a;
+  --control-icon-only-icon-hover: #1b1a19;
+  --control-overlay-primary-background-active: #e6dacb;
+  --control-overlay-primary-background-default: rgba(251, 245, 238, 0.92);
+  --control-overlay-primary-background-hover: #fbf5ee;
+  --control-overlay-primary-border-active: #1b1a19;
+  --control-overlay-primary-border-default: #1b1a19;
+  --control-overlay-primary-border-hover: #1b1a19;
+  --control-overlay-primary-text-active: #1b1a19;
+  --control-overlay-primary-text-default: #1b1a19;
+  --control-overlay-primary-text-hover: #1b1a19;
+  --control-overlay-secondary-background-active: #e6dacb;
+  --control-overlay-secondary-background-default: rgba(251, 245, 238, 0.92);
+  --control-overlay-secondary-background-hover: #fbf5ee;
+  --control-overlay-secondary-border-active: #1b1a19;
+  --control-overlay-secondary-border-default: #1b1a19;
+  --control-overlay-secondary-border-hover: #1b1a19;
+  --control-overlay-secondary-text-active: #1b1a19;
+  --control-overlay-secondary-text-default: #1b1a19;
+  --control-overlay-secondary-text-hover: #1b1a19;
+  --control-primary-background-active: #b184d3;
+  --control-primary-background-default: #d6b8ee;
+  --control-primary-background-hover: #c9a6e4;
+  --control-primary-border-active: #1b1a19;
+  --control-primary-border-default: #1b1a19;
+  --control-primary-border-hover: #1b1a19;
+  --control-primary-text-active: #1b1a19;
+  --control-primary-text-default: #1b1a19;
+  --control-primary-text-hover: #1b1a19;
+  --control-secondary-background-active: #d9cbba;
+  --control-secondary-background-default: #f0e6da;
+  --control-secondary-background-hover: #e6dacb;
+  --control-secondary-border-active: #1b1a19;
+  --control-secondary-border-default: #1b1a19;
+  --control-secondary-border-hover: #1b1a19;
+  --control-secondary-text-active: #1b1a19;
+  --control-secondary-text-default: #1b1a19;
+  --control-secondary-text-hover: #1b1a19;
+  --focus-primary: #8d58b3;
+  --icon-default: #5a504a;
+  --icon-feedback-critical: #c4473a;
+  --icon-feedback-info: #3e6da6;
+  --icon-feedback-positive: #5c8a3a;
+  --icon-feedback-warning: #b07d12;
+  --icon-muted: #a89b90;
+  --icon-strong: #1b1a19;
+  --icon-subtle: #a89b90;
+  --input-background-default: #fbf5ee;
+  --input-background-error-default: rgba(255, 159, 143, 0.25);
+  --input-border-active: #1b1a19;
+  --input-border-default: rgba(27, 26, 25, 0.4);
+  --input-border-error-default: #c4473a;
+  --input-border-hover: #1b1a19;
+  --input-border-readonly: rgba(27, 26, 25, 0.4);
+  --input-placeholder-text-default: #a89b90;
+  --input-text-default: #1b1a19;
+  --input-text-error-default: #c4473a;
+  --interactive-background-active: rgba(27, 26, 25, 0.12);
+  --interactive-background-hover: rgba(27, 26, 25, 0.06);
+  --interactive-background-selected: #d6b8ee;
+  --interactive-text-active: #1b1a19;
+  --interactive-text-default: #5a504a;
+  --interactive-text-hover: #1b1a19;
+  --modal-background: #fbf5ee;
+  --modal-footer-background: #fbf5ee;
+  --scrollbar-auto-scrollbar-color-thumb: #d6b8ee;
+  --scrollbar-auto-scrollbar-color-track: transparent;
+  --scrollbar-auto-thumb: #d6b8ee;
+  --scrollbar-auto-track: transparent;
+  --scrollbar-thin-thumb: #d6b8ee;
+  --scrollbar-thin-track: transparent;
+  --status-danger: #c4473a;
+  --status-positive: #5c8a3a;
+  --status-positive-background: rgba(191, 216, 155, 0.45);
+  --status-warning-background: rgba(242, 193, 78, 0.3);
+  --status-warning-text: #b07d12;
+  --textbox-markdown-syntax: #6b3f1d;
+  --text-brand: #8d58b3;
+  --text-code: #6b3f1d;
+  --text-code-addition: #5c8a3a;
+  --text-code-attribute: #b07d12;
+  --text-code-builtin: #b07d12;
+  --text-code-bullet: #8d58b3;
+  --text-code-comment: #7a6e66;
+  --text-code-decorator: #8d58b3;
+  --text-code-deletion: #c4473a;
+  --text-code-keyword: #8d58b3;
+  --text-code-link: #8d58b3;
+  --text-code-number: #c8692a;
+  --text-code-operator: #5a504a;
+  --text-code-property: #2e8273;
+  --text-code-regexp: #2e8273;
+  --text-code-section: #3e6da6;
+  --text-code-string: #5c8a3a;
+  --text-code-tag: #c4473a;
+  --text-code-title: #3e6da6;
+  --text-code-type: #b07d12;
+  --text-code-variable: #1b1a19;
+  --text-default: #1b1a19;
+  --text-feedback-critical: #c4473a;
+  --text-feedback-positive: #5c8a3a;
+  --text-feedback-warning: #b07d12;
+  --text-link: #8d58b3;
+  --text-link-hsl: #8d58b3;
+  --text-muted: #7a6e66;
+  --text-overlay-light: #fbf5ee;
+  --text-strong: #1b1a19;
+  --text-subtle: #7a6e66;
+  --user-profile-border: #1b1a19;
+  --user-profile-note-background-focus: #fbf5ee;
+  --user-profile-overlay-background: #fbf5ee;
+  --user-profile-overlay-background-hover: rgba(27, 26, 25, 0.06);
+}
+
+/* names, timestamps and replies in the cursive italic */
+[class*="timestamp_"],
+[class*="repliedTextContent_"],
+[class*="subtext_"],
+[class*="activityText_"] {
+  font-style: italic;
+}
+
+/* message box */
+[class*="channelTextArea_"] > [class*="scrollableContainer_"] {
+  border: 2px solid #1b1a19 !important;
+  border-radius: 10px !important;
+  box-shadow: 4px 4px 0 #1b1a19 !important;
+  background: #fbf5ee !important;
+}
+
+/* popouts, menus, modals and tooltips */
+[class*="userPopoutOuter_"],
+[class*="menu_"][role="menu"],
+[class*="root_"][role="dialog"],
+[class*="popover_"],
+[class*="tooltip_"] {
+  border: 2px solid #1b1a19 !important;
+  border-radius: 10px !important;
+  box-shadow: 5px 5px 0 #1b1a19 !important;
+}
+
+/* selected channel is a lilac pill with an outline */
+[class*="modeSelected_"] [class*="link_"],
+[class*="containerDefault_"] [class*="selected_"] {
+  background: #d6b8ee !important;
+  outline: 2px solid #1b1a19;
+  border-radius: 8px;
+}
+
+/* buttons */
+button[class*="lookFilled_"][class*="colorBrand_"] {
+  background: #d6b8ee !important;
+  color: #1b1a19 !important;
+  border: 2px solid #1b1a19 !important;
+  box-shadow: 3px 3px 0 #1b1a19 !important;
+}
+
+/* code blocks */
+code,
+pre {
+  font-family: "Maple Mono NF", monospace !important;
+}
+
+[class*="markup_"] pre {
+  border: 2px solid #1b1a19;
+  border-radius: 8px;
+}
+
+/* scrollbars */
+::-webkit-scrollbar-thumb {
+  background: #d6b8ee !important;
+  border: 2px solid #1b1a19 !important;
+  border-radius: 6px !important;
+}

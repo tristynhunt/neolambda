@@ -1,0 +1,121 @@
+# superfile config
+
+# all the options are explained at https://superfile.dev/configure/superfile-config/
+
+# ---- defaults ----
+
+# editor for files, empty means $EDITOR
+editor = ""
+
+# editor for folders
+dir_editor = ""
+
+# check for updates
+auto_check_update = true
+
+# cd the shell to wherever superfile was when you quit
+cd_on_quit = false
+
+# show a preview when hovering a file
+default_open_file_preview = true
+
+# show image previews too
+show_image_preview = true
+
+# footer with extra file info
+show_panel_footer_info = true
+
+# where it opens, relative paths like . and .. work
+default_directory = "."
+
+# true for 1000 based units (kB MB) and false for 1024 based (KiB MiB)
+file_size_use_si = false
+
+# sort by 0 name, 1 size, 2 date modified, 3 type or 4 natural (file2 before file10)
+default_sort_type = 0
+
+# true sorts descending
+sort_order_reversed = false
+
+# true puts B before a
+case_sensitive_sort = false
+
+# exit the shell when a command works
+shell_close_on_success = false
+
+# lines pgup and pgdown scroll, 0 is a full page
+page_scroll_size = 0
+
+# debug mode
+debug = false
+
+# hide warnings about missing config fields
+ignore_missing_fields = false
+
+# extra columns beside the file name, 0 turns them off
+file_panel_extra_columns = 0
+
+# how much of the panel width file names get (25 to 100)
+file_panel_name_percent = 50
+
+
+# ---- styling ----
+
+# theme
+theme = "neo" # theme/neo.toml, same colours as kitty
+
+# code previews, empty for the builtin chroma or bat to use bat
+code_previewer = ""
+
+# nerd font icons, needs a nerd font
+nerdfont = true
+
+# checkbox icons in select mode, needs nerdfont on
+show_select_icons = true
+
+# transparent background if your terminal supports it
+transparent_background = false
+
+# preview panel is 1/n of the width, 2 to 10 works well and 0 matches the file panel
+file_preview_width = 0
+
+# border around the preview panel
+enable_file_preview_border = false
+
+# sidebar width, 0 hides it and 5 to 20 works well
+sidebar_width = 20
+
+# sidebar section order out of home pinned and disks, only enabled ones show
+sidebar_sections = ["home", "pinned", "disks"]
+
+# border characters, each has to be exactly one character wide and ' ' means none
+border_top = '─'
+border_bottom = '─'
+border_left = '│'
+border_right = '│'
+border_top_left = '╭'
+border_top_right = '╮'
+border_bottom_left = '╰'
+border_bottom_right = '╯'
+border_middle_left = '├'
+border_middle_right = '┤'
+
+# ---- plugins ----
+
+# extra plugins, the list is at https://superfile.dev/list/plugin-list/
+
+# detailed metadata, needs exiftool
+metadata = false
+
+# md5 checksums, needs md5sum
+enable_md5_checksum = false
+# zoxide support, needs zoxide
+zoxide_support = false
+
+# open rules mapping extensions to commands, the file path goes on the end
+# has to stay at the very end of the file since toml cant close tables
+# eg
+#   png = "feh"
+#   pdf = "zathura"
+#   conf = "nvim"
+[open_with]

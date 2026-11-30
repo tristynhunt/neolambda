@@ -1,0 +1,2 @@
+# extra bits when theres a battery: brightness keys, power modes and laptop audio
+brightnessctl power-profiles-daemon sof-firmware

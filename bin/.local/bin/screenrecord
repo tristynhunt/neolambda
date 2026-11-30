@@ -1,0 +1,17 @@
+#!/bin/bash
+# screenrecord region|output
+# starts a recording or stops the one thats running
+if pgrep -f '^gpu-screen-recorder' >/dev/null; then
+  pkill -SIGINT -f '^gpu-screen-recorder'   # sigint lets it finish writing the file
+  notify-send -u low "Recording saved" "~/Videos/Recordings"
+  exit 0
+fi
+dir=~/Videos/Recordings; mkdir -p "$dir"
+file="$dir/$(date +%F_%H-%M-%S).mp4"
+case ${1:-region} in
+  region) target=$(slurp -f '%wx%h+%x+%y') || exit 0 ;;   # logical coords, gsr scales it itself
+  output) target=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name') ;;
+esac
+notify-send -u low "Recording" "Press the same keys again to stop"
+exec gpu-screen-recorder -w "$target" -k auto -f 60 -fm cfr -fallback-cpu-encoding yes \
+  -a default_output -ac aac -o "$file"

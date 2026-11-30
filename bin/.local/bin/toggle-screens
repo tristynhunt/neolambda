@@ -1,0 +1,10 @@
+#!/bin/bash
+# toggle-screens
+# turns the monitors off and on without suspending anything
+if [[ $(hyprctl monitors -j | jq -r '.[0].dpmsStatus') == 1 ]]; then
+  hyprctl eval 'hl.dispatch(hl.dsp.dpms(false))' >/dev/null
+  notify-send -u low "Screens off" "everything keeps running"
+else
+  hyprctl eval 'hl.dispatch(hl.dsp.dpms(true))' >/dev/null
+  notify-send -u low "Screens on"
+fi

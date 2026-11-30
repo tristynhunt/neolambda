@@ -1,0 +1,555 @@
+/* neo for obsidian, paper notes on cream panes with ink outlines and hard shadows
+   lilac selection, plum links and maple mono throughout
+   code colours match the vs code theme and dark mode gets the same palette as light */
+
+body {
+  --neo-ink: #1b1a19;
+  --neo-ink-rgb: 27, 26, 25;
+  --neo-paper: #fbf5ee;
+  --neo-cream: #f0e6da;
+  --neo-sand: #e6dacb;
+  --neo-sand-deep: #d9ccbb;
+  --neo-lilac: #d6b8ee;
+  --neo-lilac-hover: #c9a6e4;
+  --neo-lilac-soft: #e9dbf5;
+  --neo-plum: #8d58b3;
+  --neo-plum-hover: #7a479f;
+  --neo-muted: #7a6e66;
+  --neo-faint: #b8aa9c;
+
+  --font-interface-theme: "Maple Mono NF";
+  --font-text-theme: "Maple Mono NF";
+  --font-monospace-theme: "Maple Mono NF";
+
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 10px;
+  --radius-xl: 14px;
+}
+
+.theme-light,
+.theme-dark {
+  color-scheme: light;
+
+  --accent-h: 275;
+  --accent-s: 37%;
+  --accent-l: 52%;
+
+  --color-base-00: #fbf5ee;
+  --color-base-05: #f7efe5;
+  --color-base-10: #f0e6da;
+  --color-base-20: #e6dacb;
+  --color-base-25: #ddd0c0;
+  --color-base-30: #d3c5b4;
+  --color-base-35: #c9baa8;
+  --color-base-40: #b8aa9c;
+  --color-base-50: #a29486;
+  --color-base-60: #8c7f74;
+  --color-base-70: #7a6e66;
+  --color-base-100: #1b1a19;
+
+  /* the vs code themes syntax colours, reused for obsidians named colours */
+  --color-red: #c4473a;
+  --color-red-rgb: 196, 71, 58;
+  --color-orange: #c8692a;
+  --color-orange-rgb: 200, 105, 42;
+  --color-yellow: #b07d12;
+  --color-yellow-rgb: 176, 125, 18;
+  --color-green: #5c8a3a;
+  --color-green-rgb: 92, 138, 58;
+  --color-cyan: #2e8273;
+  --color-cyan-rgb: 46, 130, 115;
+  --color-blue: #3e6da6;
+  --color-blue-rgb: 62, 109, 166;
+  --color-purple: #8d58b3;
+  --color-purple-rgb: 141, 88, 179;
+  --color-pink: #c25b85;
+  --color-pink-rgb: 194, 91, 133;
+
+  --background-primary: var(--neo-paper);
+  --background-primary-alt: var(--neo-cream);
+  --background-secondary: var(--neo-cream);
+  --background-secondary-alt: var(--neo-sand);
+  --background-modifier-hover: rgba(var(--neo-ink-rgb), 0.07);
+  --background-modifier-active-hover: rgba(214, 184, 238, 0.45);
+  --background-modifier-border: #cdbfaf;
+  --background-modifier-border-hover: var(--neo-faint);
+  --background-modifier-border-focus: var(--neo-ink);
+  --background-modifier-form-field: var(--neo-paper);
+  --background-modifier-cover: rgba(var(--neo-ink-rgb), 0.3);
+  --background-modifier-error: var(--color-red);
+  --background-modifier-success: var(--color-green);
+
+  --text-normal: var(--neo-ink);
+  --text-muted: var(--neo-muted);
+  --text-faint: var(--neo-faint);
+  --text-accent: var(--neo-plum);
+  --text-accent-hover: var(--neo-plum-hover);
+  --text-on-accent: var(--neo-ink);
+  --text-on-accent-inverted: var(--neo-ink);
+  --text-selection: rgba(214, 184, 238, 0.6);
+  --text-highlight-bg: rgba(242, 193, 78, 0.55);
+  --text-highlight-bg-active: rgba(242, 193, 78, 0.9);
+  --caret-color: var(--neo-plum);
+
+  --interactive-normal: var(--neo-paper);
+  --interactive-hover: var(--neo-sand);
+  --interactive-accent: var(--neo-lilac);
+  --interactive-accent-hover: var(--neo-lilac-hover);
+
+  --divider-color: var(--neo-ink);
+  --divider-color-hover: var(--neo-plum);
+  --divider-width: 2px;
+
+  --shadow-s: 3px 3px 0 var(--neo-ink);
+  --shadow-l: 4px 4px 0 var(--neo-ink);
+  --input-shadow: inset 0 0 0 2px var(--neo-ink), 2px 2px 0 var(--neo-ink);
+  --input-shadow-hover: inset 0 0 0 2px var(--neo-ink), 2px 2px 0 var(--neo-ink);
+  --input-radius: 8px;
+  --button-radius: 8px;
+
+  /* panes and chrome */
+  --titlebar-background: var(--neo-cream);
+  --titlebar-background-focused: var(--neo-cream);
+  --titlebar-text-color: var(--neo-muted);
+  --titlebar-text-color-focused: var(--neo-ink);
+  --ribbon-background: var(--neo-cream);
+  --ribbon-background-collapsed: var(--neo-cream);
+  --tab-container-background: var(--neo-cream);
+  --tab-background-active: transparent;
+  --tab-background-hover: transparent;
+  --tab-outline-color-hover: transparent;
+  --tab-inner-border-width: 2px;
+  --tab-inner-border-color: transparent;
+  --tab-inner-border-color-hover: transparent;
+  --tab-inner-border-color-active: var(--neo-ink);
+  --tab-inner-background-hover: var(--neo-sand);
+  --tab-inner-background-active: var(--neo-lilac);
+  --tab-text-color: var(--neo-muted);
+  --tab-text-color-active: var(--neo-ink);
+  --tab-text-color-focused: var(--neo-ink);
+  --tab-text-color-focused-active: var(--neo-ink);
+  --tab-text-color-focused-active-current: var(--neo-ink);
+  --tab-outline-color: var(--neo-ink);
+  --tab-outline-width: 2px;
+  --tab-radius: 8px;
+  --tab-radius-active: 8px;
+  --tab-curve: 0px;
+  --status-bar-background: var(--neo-cream);
+  --status-bar-border-color: var(--neo-ink);
+  --status-bar-border-width: 2px 0 0 2px;
+  --status-bar-radius: 10px 0 0 0;
+  --status-bar-text-color: var(--neo-ink);
+
+  --nav-item-color: var(--neo-ink);
+  --nav-item-color-hover: var(--neo-ink);
+  --nav-item-color-active: var(--neo-ink);
+  --nav-item-color-selected: var(--neo-ink);
+  --nav-item-background-hover: var(--neo-sand);
+  --nav-item-background-active: var(--neo-lilac);
+  --nav-item-background-selected: var(--neo-lilac-soft);
+  --nav-collapse-icon-color: var(--neo-muted);
+  --nav-collapse-icon-color-collapsed: var(--neo-muted);
+
+  --icon-color: var(--neo-ink);
+  --icon-color-hover: var(--neo-ink);
+  --icon-color-active: var(--neo-plum);
+  --icon-color-focused: var(--neo-ink);
+
+  --modal-background: var(--neo-paper);
+  --modal-border-width: 2px;
+  --modal-border-color: var(--neo-ink);
+  --modal-radius: 12px;
+  --prompt-border-width: 2px;
+  --prompt-border-color: var(--neo-ink);
+  --menu-background: var(--neo-paper);
+  --menu-border-width: 2px;
+  --menu-border-color: var(--neo-ink);
+  --menu-radius: 10px;
+  --menu-shadow: 4px 4px 0 var(--neo-ink);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(var(--neo-ink-rgb), 0.22);
+  --scrollbar-active-thumb-bg: rgba(var(--neo-ink-rgb), 0.45);
+
+  /* toggles, checkboxes and sliders */
+  --toggle-thumb-color: var(--neo-paper);
+  --checkbox-radius: 4px;
+  --checkbox-color: var(--neo-lilac);
+  --checkbox-color-hover: var(--neo-lilac-hover);
+  --checkbox-border-color: var(--neo-ink);
+  --checkbox-border-color-hover: var(--neo-ink);
+  --checkbox-marker-color: var(--neo-ink);
+  --checklist-done-color: var(--neo-muted);
+  --checklist-done-decoration: line-through;
+  --slider-track-background: var(--neo-sand-deep);
+  --slider-thumb-border-color: var(--neo-ink);
+  --slider-thumb-border-width: 2px;
+
+  /* writing */
+  --bold-color: var(--neo-ink);
+  --italic-color: var(--neo-ink);
+  --inline-title-color: var(--neo-ink);
+  --inline-title-weight: 700;
+  --h1-color: var(--neo-ink);
+  --h2-color: var(--neo-ink);
+  --h3-color: var(--neo-plum);
+  --h4-color: var(--neo-ink);
+  --h5-color: var(--neo-muted);
+  --h6-color: var(--neo-muted);
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-style: italic;
+  --h6-style: italic;
+
+  --link-color: var(--neo-plum);
+  --link-color-hover: var(--neo-plum-hover);
+  --link-external-color: var(--neo-plum);
+  --link-external-color-hover: var(--neo-plum-hover);
+  --link-unresolved-color: var(--neo-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--neo-faint);
+  --link-decoration-thickness: 1.5px;
+
+  --list-marker-color: var(--neo-plum);
+  --list-marker-color-hover: var(--neo-plum-hover);
+  --list-marker-color-collapsed: var(--neo-plum);
+  --indentation-guide-color: rgba(var(--neo-ink-rgb), 0.14);
+  --indentation-guide-color-active: rgba(var(--neo-ink-rgb), 0.4);
+
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--neo-ink);
+  --blockquote-background-color: var(--neo-cream);
+  --blockquote-color: var(--neo-ink);
+  --blockquote-font-style: italic;
+
+  --hr-color: var(--neo-ink);
+  --hr-thickness: 2px;
+
+  --table-border-width: 1px;
+  --table-border-color: var(--neo-ink);
+  --table-header-background: var(--neo-cream);
+  --table-header-background-hover: var(--neo-sand);
+  --table-header-weight: 700;
+  --table-row-background-hover: rgba(214, 184, 238, 0.25);
+  --table-selection: rgba(214, 184, 238, 0.4);
+
+  --tag-color: var(--neo-ink);
+  --tag-color-hover: var(--neo-ink);
+  --tag-background: var(--neo-lilac-soft);
+  --tag-background-hover: var(--neo-lilac);
+  --tag-border-color: var(--neo-ink);
+  --tag-border-color-hover: var(--neo-ink);
+  --tag-border-width: 1.5px;
+  --tag-radius: 999px;
+  --tag-padding-x: 0.6em;
+
+  --embed-border-left: 3px solid var(--neo-lilac);
+  --embed-background: transparent;
+
+  --code-background: var(--neo-cream);
+  --code-normal: var(--neo-ink);
+  --code-comment: #7a6e66;
+  --code-function: #3e6da6;
+  --code-important: #c8692a;
+  --code-keyword: #8d58b3;
+  --code-operator: #5a504a;
+  --code-property: #2e8273;
+  --code-punctuation: #5a504a;
+  --code-string: #5c8a3a;
+  --code-tag: #c4473a;
+  --code-value: #c8692a;
+  --code-radius: 8px;
+  --code-border-width: 2px;
+  --code-border-color: var(--neo-ink);
+
+  /* callouts in the bars pastels */
+  --callout-default: #9cc7ee;
+  --callout-info: #9cc7ee;
+  --callout-todo: #9cc7ee;
+  --callout-summary: #ffb27a;
+  --callout-tip: #bfd89b;
+  --callout-success: #bfd89b;
+  --callout-question: #d6b8ee;
+  --callout-important: #d6b8ee;
+  --callout-warning: #f2c14e;
+  --callout-fail: #ff9f8f;
+  --callout-error: #ff9f8f;
+  --callout-bug: #ff9f8f;
+  --callout-example: #f6c3d3;
+  --callout-quote: #d9ccbb;
+  --callout-radius: 10px;
+  --callout-title-color: var(--neo-ink);
+
+  --graph-line: var(--neo-faint);
+  --graph-node: var(--neo-ink);
+  --graph-node-focused: var(--neo-plum);
+  --graph-node-unresolved: var(--neo-faint);
+  --graph-node-tag: var(--color-orange);
+  --graph-node-attachment: var(--color-blue);
+  --graph-text: var(--neo-ink);
+}
+
+/* ---------- workspace ---------- */
+
+.workspace-ribbon.mod-left {
+  border-right: 2px solid var(--neo-ink);
+}
+
+.workspace-tab-header-container {
+  border-bottom: 2px solid var(--neo-ink);
+}
+
+/* the open tab is a lilac card and obsidians curved tab wings go */
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none !important;
+}
+
+.workspace-tab-header,
+.workspace-tab-header.is-active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* the card comes from the --tab-inner-* vars, this just adds its shadow */
+.workspace-tab-header.is-active .workspace-tab-header-inner {
+  box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
+/* obsidian sinks tabs into the bars bottom rule so centre them instead */
+.workspace-tab-header-container-inner {
+  margin: 0 -6px !important;
+  padding-top: 0 !important;
+  align-items: center;
+}
+
+.workspace-tab-header-container .workspace-tab-header {
+  height: calc(var(--header-height) - 12px);
+  padding: 0 3px;
+}
+
+.workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+
+/* file explorer, outline and search results */
+.tree-item-self.is-active,
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  box-shadow: inset 0 0 0 2px var(--neo-ink);
+  font-weight: 600;
+}
+
+/* ---------- controls ---------- */
+
+button:not(.clickable-icon):active,
+.dropdown:active {
+  translate: 2px 2px;
+  box-shadow: inset 0 0 0 2px var(--neo-ink) !important;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+textarea {
+  border: 2px solid var(--neo-ink) !important;
+  background-color: var(--neo-paper);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  border-color: var(--neo-plum) !important;
+  box-shadow: 2px 2px 0 var(--neo-ink) !important;
+}
+
+.prompt-input-container input,
+.prompt-input-container input:focus,
+.metadata-container input,
+.metadata-container input:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+input[type="checkbox"] {
+  border-width: 2px;
+}
+
+.checkbox-container {
+  box-shadow: inset 0 0 0 2px var(--neo-ink);
+}
+
+.checkbox-container::after {
+  box-shadow: 0 0 0 2px var(--neo-ink) !important;
+}
+
+.vertical-tab-nav-item.is-active {
+  box-shadow: inset 0 0 0 2px var(--neo-ink);
+}
+
+/* ---------- floating things get hard shadows ---------- */
+
+.modal,
+.prompt {
+  box-shadow: 6px 6px 0 var(--neo-ink) !important;
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--neo-lilac);
+  border-radius: 6px;
+}
+
+.popover.hover-popover {
+  border: 2px solid var(--neo-ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.notice {
+  background-color: var(--neo-paper);
+  color: var(--neo-ink);
+  border: 2px solid var(--neo-ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.tooltip {
+  background-color: var(--neo-ink);
+  color: var(--neo-paper);
+  border-radius: 6px;
+}
+
+/* ---------- notes ---------- */
+
+/* h1 gets an ink rule underneath in reading view and live preview */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  border-bottom: 2px solid var(--neo-ink);
+  padding-bottom: 0.15em;
+}
+
+/* inline code is a lilac tint with a dotted outline */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  background-color: var(--neo-lilac-soft);
+  color: var(--neo-ink);
+  border: none;
+  outline: 1px dotted rgba(var(--neo-ink-rgb), 0.55);
+  outline-offset: -1px;
+  border-radius: 4px;
+}
+
+/* code blocks are cream cards with an ink outline */
+.markdown-rendered pre {
+  border: 2px solid var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+/* in live preview each line has its own background box drawn top to bottom
+   so each shadow gets covered by the next except down the right edge, together they look like one */
+.cm-s-obsidian div.HyperMD-codeblock-bg {
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+/* quotes */
+.markdown-rendered blockquote {
+  border-radius: 0 8px 8px 0;
+  padding-block: 0.4em;
+}
+
+/* tables are rounded ink cards like the callouts, separate borders so the corners can round */
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid var(--neo-ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+  border: none;
+  border-inline-end: 1px solid var(--neo-ink);
+  border-block-end: 1px solid var(--neo-ink);
+}
+
+.markdown-rendered :is(th, td):last-child,
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td):last-child {
+  border-inline-end: none;
+}
+
+.markdown-rendered tbody tr:last-child > td,
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:last-child > td {
+  border-block-end: none;
+}
+
+.markdown-rendered thead th:first-child,
+.cm-table-widget thead th:first-child {
+  border-start-start-radius: 8px;
+}
+
+.markdown-rendered thead th:last-child,
+.cm-table-widget thead th:last-child {
+  border-start-end-radius: 8px;
+}
+
+.markdown-rendered tbody tr:last-child > td:first-child,
+.cm-table-widget tbody tr:last-child > td:first-child {
+  border-end-start-radius: 8px;
+}
+
+.markdown-rendered tbody tr:last-child > td:last-child,
+.cm-table-widget tbody tr:last-child > td:last-child {
+  border-end-end-radius: 8px;
+}
+
+/* note properties get the same card */
+.metadata-container {
+  border: 2px solid var(--neo-ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--neo-ink);
+  background-color: var(--neo-cream);
+  padding: 6px 10px;
+}
+
+/* callouts are pastel cards with an ink outline and ink titles */
+.callout {
+  background-color: color-mix(in oklch, var(--callout-color) 45%, var(--neo-paper));
+  border: 2px solid var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+  mix-blend-mode: normal;
+}
+
+/* room for the shadow since live preview would clip it otherwise */
+.markdown-source-view.mod-cm6 .callout {
+  margin: 0 3px 3px 0;
+}
+
+.callout-title,
+.callout-icon .svg-icon,
+.callout-fold .svg-icon {
+  color: var(--neo-ink);
+}
+
+/* ==highlights== keep the ink text */
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  color: var(--neo-ink);
+}
+
+/* embeds and images */
+.markdown-rendered img:not([width]) {
+  border-radius: 8px;
+}

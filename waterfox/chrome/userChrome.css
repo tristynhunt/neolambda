@@ -1,0 +1,152 @@
+/* neo for waterfox, cream toolbars with ink outlined pill tabs and url bar with hard shadows
+   lilac for the selected tab and maple mono for all the browser ui */
+
+:root {
+  --neo-ink: #1b1a19;
+  --neo-paper: #fbf5ee;
+  --neo-cream: #f0e6da;
+  --neo-sand: #e6dacb;
+  --neo-lilac: #d6b8ee;
+  --neo-plum: #8d58b3;
+  --neo-muted: #7a6e66;
+
+  /* firefoxs own theme variables */
+  --toolbar-bgcolor: var(--neo-cream) !important;
+  --toolbar-color: var(--neo-ink) !important;
+  --lwt-accent-color: var(--neo-cream) !important;
+  --lwt-accent-color-inactive: var(--neo-cream) !important;
+  --lwt-text-color: var(--neo-ink) !important;
+  --tab-selected-bgcolor: var(--neo-lilac) !important;
+  --tab-selected-textcolor: var(--neo-ink) !important;
+  --tab-border-radius: 8px !important;
+  --tab-block-margin: 5px !important;
+  --toolbar-field-background-color: var(--neo-paper) !important;
+  --toolbar-field-focus-background-color: var(--neo-paper) !important;
+  --toolbar-field-color: var(--neo-ink) !important;
+  --toolbar-field-focus-color: var(--neo-ink) !important;
+  --toolbar-field-border-color: var(--neo-ink) !important;
+  --toolbar-field-focus-border-color: var(--neo-plum) !important;
+  --toolbarbutton-border-radius: 6px !important;
+  --toolbarbutton-hover-background: rgba(27, 26, 25, 0.08) !important;
+  --toolbarbutton-active-background: var(--neo-lilac) !important;
+  --toolbarbutton-icon-fill: var(--neo-ink) !important;
+  --chrome-content-separator-color: var(--neo-ink) !important;
+  --focus-outline-color: var(--neo-plum) !important;
+  --arrowpanel-background: var(--neo-paper) !important;
+  --arrowpanel-color: var(--neo-ink) !important;
+  --arrowpanel-border-color: var(--neo-ink) !important;
+  --arrowpanel-border-radius: 10px !important;
+  --panel-separator-color: rgba(27, 26, 25, 0.2) !important;
+  --urlbarView-highlight-background: var(--neo-lilac) !important;
+  --urlbarView-highlight-color: var(--neo-ink) !important;
+  --urlbarView-hover-background: var(--neo-sand) !important;
+}
+
+* {
+  font-family: "Maple Mono NF", monospace !important;
+}
+
+/* ── toolbars ─────────────────────────────────────────────── */
+#navigator-toolbox {
+  background: var(--neo-cream) !important;
+  border-bottom: 2px solid var(--neo-ink) !important;
+}
+
+#TabsToolbar {
+  padding-inline: 6px !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+  background: var(--neo-cream) !important;
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  padding-block: 2px 8px !important;
+}
+
+/* ── tabs as outlined pills, the selected one raised in lilac ── */
+.tabbrowser-tab {
+  padding-inline: 3px !important;
+}
+
+.tab-background {
+  border: 2px solid var(--neo-ink) !important;
+  background: var(--neo-paper) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:not([selected]):hover .tab-background {
+  background: var(--neo-sand) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background: var(--neo-lilac) !important;
+  box-shadow: 3px 3px 0 var(--neo-ink) !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-label {
+  font-style: italic;
+  color: var(--neo-muted) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  font-weight: bold !important;
+}
+
+/* ── url bar ──────────────────────────────────────────────── */
+#urlbar-background {
+  border: 2px solid var(--neo-ink) !important;
+  border-radius: 8px !important;
+  background: var(--neo-paper) !important;
+  box-shadow: 3px 3px 0 var(--neo-ink) !important;
+}
+
+#urlbar[focused] > #urlbar-background {
+  border-color: var(--neo-plum) !important;
+  outline: none !important;
+}
+
+#urlbar-input::placeholder {
+  font-style: italic;
+}
+
+.urlbarView-row[selected] {
+  border-radius: 6px !important;
+}
+
+/* ── menus and popups ─────────────────────────────────────── */
+menupopup,
+panel {
+  --panel-background: var(--neo-paper) !important;
+  --panel-color: var(--neo-ink) !important;
+  --panel-border-color: var(--neo-ink) !important;
+  --panel-border-radius: 10px !important;
+  --panel-shadow-margin: 8px !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  border: 2px solid var(--neo-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: 4px 4px 0 var(--neo-ink) !important;
+}
+
+menupopup menuitem[_moz-menuactive],
+menupopup menu[_moz-menuactive] {
+  background: var(--neo-lilac) !important;
+  color: var(--neo-ink) !important;
+  border-radius: 6px !important;
+}
+
+.subviewbutton:hover {
+  background: var(--neo-sand) !important;
+}
+
+/* ── find bar ─────────────────────────────────────────────── */
+findbar {
+  background: var(--neo-cream) !important;
+  border-top: 2px solid var(--neo-ink) !important;
+}

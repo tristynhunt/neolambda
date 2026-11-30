@@ -1,0 +1,54 @@
+# neo colours for eza so ls matches everything else
+# plum folders and tree lines, sizes warm up as files get bigger, git marks in the palette
+colourful: true
+
+filekinds:
+  normal: { foreground: Default }
+  directory: { foreground: "#8D58B3", is_bold: true }
+  symlink: { foreground: "#2E8273" }
+  executable: { foreground: "#5C8A3A", is_bold: true }
+  mount_point: { foreground: "#3E6DA6", is_bold: true }
+  pipe: { foreground: "#7A6E66" }
+  socket: { foreground: "#7A6E66" }
+  block_device: { foreground: "#B07D12" }
+  char_device: { foreground: "#B07D12" }
+  special: { foreground: "#7A6E66" }
+
+file_type:
+  image: { foreground: "#2E8273" }
+  video: { foreground: "#8D58B3" }
+  music: { foreground: "#8D58B3" }
+  lossless: { foreground: "#8D58B3" }
+  document: { foreground: "#3E6DA6" }
+  compressed: { foreground: "#B07D12" }
+  crypto: { foreground: "#C4473A" }
+  build: { foreground: "#5C8A3A", is_underline: true }
+  temp: { foreground: "#7A6E66" }
+  compiled: { foreground: "#7A6E66" }
+  source: { foreground: Default }
+
+size:
+  number_byte: { foreground: "#7A6E66" }
+  number_kilo: { foreground: "#7A6E66" }
+  number_mega: { foreground: "#B07D12" }
+  number_giga: { foreground: "#C4473A", is_bold: true }
+  number_huge: { foreground: "#C4473A", is_bold: true }
+  unit_byte: { foreground: "#7A6E66" }
+  unit_kilo: { foreground: "#7A6E66" }
+  unit_mega: { foreground: "#B07D12" }
+  unit_giga: { foreground: "#C4473A" }
+  unit_huge: { foreground: "#C4473A" }
+
+git:
+  new: { foreground: "#5C8A3A" }
+  modified: { foreground: "#B07D12" }
+  deleted: { foreground: "#C4473A" }
+  renamed: { foreground: "#3E6DA6" }
+  typechange: { foreground: "#8D58B3" }
+  ignored: { foreground: "#7A6E66" }
+  conflicted: { foreground: "#C4473A", is_bold: true }
+
+punctuation: { foreground: "#B184D3" }
+date: { foreground: "#7A6E66" }
+header: { foreground: "#1B1A19", is_underline: true }
+broken_symlink: { foreground: "#C4473A" }

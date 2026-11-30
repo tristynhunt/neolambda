@@ -1,0 +1,5 @@
+#!/bin/bash
+# launch-webapp <url>
+# opens a site as its own app window in chromium, or a normal browser tab without it
+command -v chromium >/dev/null || exec launch-browser "$@"
+exec setsid -f chromium --app="$1" "${@:2}"

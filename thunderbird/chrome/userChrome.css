@@ -1,0 +1,204 @@
+/* neo for thunderbird, cream panes with ink outlines and hard shadows, lilac selection
+   maple mono throughout with italic for quieter labels, emails keep their own look */
+
+:root {
+  --neo-ink: #1b1a19;
+  --neo-paper: #fbf5ee;
+  --neo-cream: #f0e6da;
+  --neo-sand: #e6dacb;
+  --neo-lilac: #d6b8ee;
+  --neo-lilac-soft: #e9dbf5;
+  --neo-plum: #8d58b3;
+  --neo-muted: #7a6e66;
+
+  /* thunderbirds layout tokens, background 0 is the brightest and 4 the darkest */
+  --layout-background-0: var(--neo-paper) !important;
+  --layout-background-1: var(--neo-cream) !important;
+  --layout-background-2: var(--neo-sand) !important;
+  --layout-background-3: #d9ccbb !important;
+  --layout-background-4: #cdbfaf !important;
+  --layout-color-0: var(--neo-ink) !important;
+  --layout-color-1: var(--neo-ink) !important;
+  --layout-color-2: var(--neo-muted) !important;
+  --layout-color-3: var(--neo-muted) !important;
+  --layout-border-0: var(--neo-ink) !important;
+  --layout-border-1: var(--neo-ink) !important;
+  --layout-border-2: var(--neo-ink) !important;
+
+  --color-accent-primary: var(--neo-plum) !important;
+  --color-accent-primary-hover: #7a479f !important;
+  --color-accent-primary-active: #683a8a !important;
+  --focus-outline-color: var(--neo-plum) !important;
+  --selected-item-color: var(--neo-lilac) !important;
+  --selected-item-text-color: var(--neo-ink) !important;
+
+  /* folder pane and other lists */
+  --sidebar-background-color: var(--neo-cream) !important;
+  --sidebar-text-color: var(--neo-ink) !important;
+  --sidebar-border-color: var(--neo-ink) !important;
+  --tree-view-bg: var(--neo-paper) !important;
+  --tree-view-color: var(--neo-ink) !important;
+  --tree-pane-background: var(--neo-cream) !important;
+  --treeitem-background-hover: var(--neo-sand) !important;
+  --treeitem-background-selected: var(--neo-lilac) !important;
+  --treeitem-background-active: var(--neo-lilac) !important;
+  --treeitem-text-active: var(--neo-ink) !important;
+  --listbox-hover: var(--neo-sand) !important;
+  --listbox-selected-bg: var(--neo-lilac) !important;
+  --listbox-focused-selected-bg: var(--neo-lilac) !important;
+  --listbox-selected-color: var(--neo-ink) !important;
+
+  /* message list, both cards and table rows */
+  --tree-card-background: var(--neo-paper) !important;
+  --tree-card-background-current: var(--neo-sand) !important;
+  --tree-card-background-current-unfocused: var(--neo-sand) !important;
+  --tree-card-background-selected: var(--neo-lilac) !important;
+  --tree-card-background-selected-current: var(--neo-lilac) !important;
+  --tree-card-background-selected-unfocused: var(--neo-lilac-soft) !important;
+  --tree-card-border-selected: var(--neo-ink) !important;
+  --tree-card-border-hover: var(--neo-ink) !important;
+  --tree-card-border-focus: var(--neo-ink) !important;
+
+  /* toolbars, search, tabs and menus */
+  --toolbar-background-color: var(--neo-cream) !important;
+  --toolbar-text-color: var(--neo-ink) !important;
+  --toolbar-field-background-color: var(--neo-paper) !important;
+  --toolbar-field-color: var(--neo-ink) !important;
+  --toolbar-field-border-color: var(--neo-ink) !important;
+  --toolbar-field-focus-border-color: var(--neo-plum) !important;
+  --toolbarbutton-icon-fill: var(--neo-ink) !important;
+  --search-bar-background: var(--neo-paper) !important;
+  --search-bar-focus-background: var(--neo-paper) !important;
+  --search-bar-border-color: var(--neo-ink) !important;
+  --search-bar-color: var(--neo-ink) !important;
+  --search-field-placeholder: var(--neo-muted) !important;
+  --tab-selected-background: var(--neo-lilac) !important;
+  --tab-hover-background: var(--neo-sand) !important;
+  --tabline-color: transparent !important;
+  --spaces-bg-color: var(--neo-cream) !important;
+  --panel-background-color: var(--neo-paper) !important;
+  --panel-text-color: var(--neo-ink) !important;
+  --panel-border-color: var(--neo-ink) !important;
+  --panel-border-radius: 10px !important;
+
+  /* buttons, thunderbird uses two naming schemes so both are here */
+  --button-background-color: var(--neo-paper) !important;
+  --button-background-color-hover: var(--neo-sand) !important;
+  --button-background-color-active: var(--neo-lilac) !important;
+  --button-border-color: var(--neo-ink) !important;
+  --button-text-color: var(--neo-ink) !important;
+  --button-border-radius: 8px !important;
+  --button-background-color-primary: var(--neo-lilac) !important;
+  --button-background-color-primary-hover: #c9a6e4 !important;
+  --button-background-color-primary-active: #bb93dc !important;
+  --button-border-color-primary: var(--neo-ink) !important;
+  --button-text-color-primary: var(--neo-ink) !important;
+  --button-text-color-primary-hover: var(--neo-ink) !important;
+  --button-primary-background-color: var(--neo-lilac) !important;
+  --button-primary-hover-background-color: #c9a6e4 !important;
+  --button-primary-active-background-color: #bb93dc !important;
+  --button-primary-border-color: var(--neo-ink) !important;
+  --button-primary-text-color: var(--neo-ink) !important;
+}
+
+* {
+  font-family: "Maple Mono NF", monospace !important;
+}
+
+/* spaces bar down the left (mail, address book, calendar etc) */
+#spacesToolbar {
+  background-color: var(--neo-cream) !important;
+  border-inline-end: 2px solid var(--neo-ink) !important;
+}
+
+.spaces-toolbar-button {
+  border: 2px solid transparent !important;
+  border-radius: 8px !important;
+}
+
+.spaces-toolbar-button:hover {
+  background-color: var(--neo-sand) !important;
+}
+
+.spaces-toolbar-button.current {
+  background-color: var(--neo-lilac) !important;
+  border-color: var(--neo-ink) !important;
+  box-shadow: 2px 2px 0 var(--neo-ink) !important;
+}
+
+/* toolbar buttons like get messages and write as outlined pills that press in */
+.unified-toolbar-button {
+  background-color: var(--neo-paper) !important;
+  border: 2px solid var(--neo-ink) !important;
+  border-radius: 8px !important;
+  box-shadow: 2px 2px 0 var(--neo-ink) !important;
+  color: var(--neo-ink) !important;
+}
+
+.unified-toolbar-button:hover {
+  background-color: var(--neo-sand) !important;
+}
+
+.unified-toolbar-button:active {
+  translate: 2px 2px;
+  box-shadow: none !important;
+}
+
+.write-message .unified-toolbar-button,
+.button-primary {
+  background-color: var(--neo-lilac) !important;
+}
+
+/* the selected tab is a lilac card */
+.tabmail-tab {
+  border-radius: 8px !important;
+  border: 2px solid transparent !important;
+}
+
+.tabmail-tab[selected] {
+  border-color: var(--neo-ink) !important;
+  box-shadow: 2px 2px 0 var(--neo-ink) !important;
+}
+
+/* inside the 3 pane view, ink rules between panes and quieter labels in italic */
+#folderPane {
+  border-inline-end: 2px solid var(--neo-ink) !important;
+}
+
+#folderPaneHeaderBar,
+#threadPaneHeaderBar {
+  border-block-end: 2px solid var(--neo-ink) !important;
+}
+
+#threadPane {
+  border-block-end: 2px solid var(--neo-ink) !important;
+}
+
+#folderTree li.selected > .container {
+  outline: 2px solid var(--neo-ink);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+/* the big buttons on the account page */
+.btn-hub {
+  background-color: var(--neo-paper) !important;
+  border: 2px solid var(--neo-ink) !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0 var(--neo-ink) !important;
+}
+
+.btn-hub:hover {
+  background-color: var(--neo-lilac) !important;
+}
+
+.btn-hub:active {
+  translate: 3px 3px;
+  box-shadow: none !important;
+}
+
+/* the reading panes header */
+#messageHeader {
+  background-color: var(--neo-cream) !important;
+  border-block-end: 2px solid var(--neo-ink) !important;
+}

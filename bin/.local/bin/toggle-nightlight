@@ -1,0 +1,11 @@
+#!/bin/bash
+# toggle-nightlight
+# switches hyprsunset between 4000k and no tint
+pgrep -x hyprsunset >/dev/null || { setsid -f hyprsunset >/dev/null 2>&1; sleep 1; }
+if [[ $(hyprctl hyprsunset temperature 2>/dev/null | grep -oE '[0-9]+') == 4000 ]]; then
+  hyprctl hyprsunset identity >/dev/null
+  notify-send -u low "Night light off"
+else
+  hyprctl hyprsunset temperature 4000 >/dev/null
+  notify-send -u low "Night light on"
+fi

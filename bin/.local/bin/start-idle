@@ -1,0 +1,9 @@
+#!/bin/bash
+# start-idle
+# runs hypridle with the right config for this machine
+# anything with a battery gets the laptop one that locks and suspends, desktops just get the screensaver
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+  exec hypridle -c ~/.config/hypr/hypridle-laptop.conf
+else
+  exec hypridle
+fi

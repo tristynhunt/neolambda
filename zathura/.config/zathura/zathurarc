@@ -1,0 +1,53 @@
+# neo for zathura, pages on cream with a sand status bar and lilac highlights
+# ctrl+r recolours the pages themselves to paper and ink
+
+set font                        "Maple Mono NF 11"
+set window-title-basename       true
+# selecting text copies it to the clipboard like everywhere else
+set selection-clipboard         clipboard
+set adjust-open                 "best-fit"
+set scroll-page-aware           true
+set statusbar-h-padding         12
+set statusbar-v-padding         6
+set page-padding                8
+
+set default-bg                  "#F0E6DA"
+set default-fg                  "#1B1A19"
+
+set statusbar-bg                "#E6DACB"
+set statusbar-fg                "#1B1A19"
+set inputbar-bg                 "#FBF5EE"
+set inputbar-fg                 "#1B1A19"
+
+set notification-bg             "#FBF5EE"
+set notification-fg             "#1B1A19"
+set notification-error-bg       "#FF9F8F"
+set notification-error-fg       "#1B1A19"
+set notification-warning-bg     "#F2C14E"
+set notification-warning-fg     "#1B1A19"
+
+set completion-bg               "#FBF5EE"
+set completion-fg               "#1B1A19"
+set completion-group-bg         "#E6DACB"
+set completion-group-fg         "#7A6E66"
+set completion-highlight-bg     "#D6B8EE"
+set completion-highlight-fg     "#1B1A19"
+
+# table of contents (tab)
+set index-bg                    "#F0E6DA"
+set index-fg                    "#1B1A19"
+set index-active-bg             "#D6B8EE"
+set index-active-fg             "#1B1A19"
+
+# search matches in lilac and the current one in plum
+set highlight-color             "rgba(214, 184, 238, 0.5)"
+set highlight-active-color      "rgba(141, 88, 179, 0.5)"
+set highlight-fg                "#1B1A19"
+
+set render-loading              true
+set render-loading-bg           "#FBF5EE"
+set render-loading-fg           "#7A6E66"
+
+set recolor-lightcolor          "#FBF5EE"
+set recolor-darkcolor           "#1B1A19"
+set recolor-keephue             true

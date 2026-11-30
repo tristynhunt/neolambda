@@ -1,0 +1,7 @@
+#!/bin/bash
+# wifi-tui
+# opens nmtui if networkmanager is running, otherwise impala for iwd
+if systemctl is-active -q NetworkManager 2>/dev/null; then
+	exec nmtui
+fi
+exec impala

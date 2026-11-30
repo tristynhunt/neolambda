@@ -1,0 +1,34 @@
+# pill prompt, a sand pill with the folder then a lilac git pill in italic
+add_newline = true
+command_timeout = 200
+palette = "neo"
+format = """
+[](fg:sand)[ ](fg:ink bg:sand)$directory[](fg:sand) \
+$git_branch$git_status$character"""
+
+[palettes.neo]
+sand = "#E8CDB0"
+ink = "#1B1A19"
+muted = "#7A6E66"
+lilac = "#D6B8EE"
+red = "#C4473A"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = "bold fg:ink bg:sand"
+read_only = " "
+read_only_style = "fg:red bg:sand"
+truncation_length = 2
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[](fg:lilac)[$symbol$branch ](italic fg:ink bg:lilac)[](fg:lilac) "
+symbol = " "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "italic fg:muted"
+
+[character]
+success_symbol = "[λ.](bold fg:ink)"
+error_symbol = "[λ.](bold fg:red)"

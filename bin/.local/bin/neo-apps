@@ -1,0 +1,149 @@
+#!/bin/bash
+# neo-apps puts the neo themes into apps youve installed
+#   neo-apps            applies the themes with nothing to click through, safe to re-run
+#   neo-apps install    one time installers the themes need, spicetify for spotify and vencord for discord
+#                       run it again after a discord update since that wipes vencord
+# open each app once first so it makes its profile folder
+# anything not installed or not opened yet just gets skipped with a note
+set -uo pipefail
+D=$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd) # repo root, this script is stowed in as a link
+step() { printf '\n== %s\n' "$*"; }
+skip() { echo "-- skipped: $*"; }
+export PATH=$PATH:~/.spicetify # where spicetifys installer puts it
+
+install_apps() {
+	step "Spotify: spicetify"
+	if [ ! -d /opt/spotify ]; then
+		skip "Spotify isn't installed"
+	elif command -v spicetify >/dev/null; then
+		echo "already installed"
+	else
+		# the official installer, it might offer marketplace too
+		curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
+	fi
+
+	step "Discord: Vencord (pick your Discord install when it asks)"
+	if command -v discord >/dev/null; then
+		sh -c "$(curl -sS https://vencord.dev/install.sh)"
+	else
+		skip "Discord isn't installed"
+	fi
+
+	echo
+	echo "Now open Spotify and Discord once, then run  neo-apps  to apply the themes."
+}
+
+apply_themes() {
+	step "superfile for folders, imv for images, zathura for PDFs"
+	xdg-mime default superfile.desktop inode/directory
+	xdg-mime default imv.desktop $(sed -n 's/^MimeType=//p' /usr/share/applications/imv.desktop | tr ';' ' ')
+	if [ -e /usr/share/applications/org.pwmt.zathura.desktop ]; then
+		xdg-mime default org.pwmt.zathura.desktop application/pdf
+	else
+		skip "zathura isn't installed (sudo pacman -S zathura zathura-pdf-mupdf), so PDFs stay as they are"
+	fi
+
+	step "Spotify: Neo theme via spicetify"
+	if [ ! -d /opt/spotify ]; then
+		skip "Spotify isn't installed"
+	elif ! command -v spicetify >/dev/null; then
+		skip "spicetify isn't installed: run  neo-apps install"
+	elif [ ! -e ~/.config/spotify/prefs ]; then
+		skip "open Spotify once, then run this again"
+	else
+		# spicetify patches spotifys files and spotify updates make them read only again
+		if [ ! -w /opt/spotify ] || [ ! -w /opt/spotify/Apps ]; then
+			sudo chmod a+wr /opt/spotify && sudo chmod -R a+wr /opt/spotify/Apps
+		fi
+		spicetify config current_theme Neo color_scheme Neo
+		spicetify backup apply || spicetify restore backup apply
+	fi
+
+	step "VS Code: Neo Brutal theme and Maple Mono"
+	if command -v code >/dev/null; then
+		bash "$D/vscode-theme/build.sh"
+		s=~/.config/Code/User/settings.json
+		mkdir -p "$(dirname "$s")"
+		[ -s "$s" ] || echo '{}' >"$s"
+		if jq -s '.[0] * .[1]' "$s" "$D/vscode-theme/settings.json" >"$s.new" 2>/dev/null; then
+			cp "$s" "$s.bak" && mv "$s.new" "$s"
+		else
+			rm -f "$s.new"
+			skip "settings.json has comments jq can't read; paste $D/vscode-theme/settings.json in by hand"
+		fi
+	else
+		skip "VS Code isn't installed"
+	fi
+
+	step "Waterfox: Neo browser chrome"
+	prof=$(ls -d ~/.waterfox/*.default-release 2>/dev/null | head -1)
+	if [ -z "$prof" ]; then
+		skip "open Waterfox once, then run this again"
+	else
+		[ -d "$prof/chrome" ] && [ ! -L "$prof/chrome" ] && mv "$prof/chrome" "$prof/chrome.bak"
+		ln -sfn "$D/waterfox/chrome" "$prof/chrome"
+		ln -sf "$D/waterfox/user.js" "$prof/user.js"
+		wf=$(ls /usr/share/applications | grep -i '^waterfox.*\.desktop$' | head -1)
+		[ -n "$wf" ] && xdg-settings set default-web-browser "$wf"
+		echo "linked into $prof; restart Waterfox"
+	fi
+
+	step "Thunderbird: Neo theme"
+	tb=$(ls -d ~/.thunderbird/*.default-release ~/.config/thunderbird/*.default-release ~/.config/mozilla/thunderbird/*.default-release 2>/dev/null | head -1)
+	if [ -z "$tb" ]; then
+		skip "open Thunderbird once, then run this again"
+	else
+		[ -d "$tb/chrome" ] && [ ! -L "$tb/chrome" ] && mv "$tb/chrome" "$tb/chrome.bak"
+		ln -sfn "$D/thunderbird/chrome" "$tb/chrome"
+		ln -sf "$D/thunderbird/user.js" "$tb/user.js"
+		echo "linked into $tb; restart Thunderbird"
+	fi
+
+	step "Obsidian: Neo theme in every vault"
+	vaults=$(jq -r '.vaults[].path' ~/.config/obsidian/obsidian.json 2>/dev/null)
+	if [ -z "$vaults" ]; then
+		skip "open Obsidian and make a vault first, then run this again"
+	else
+		while IFS= read -r v; do
+			t=$v/.obsidian/themes/Neo
+			mkdir -p "$(dirname "$t")"
+			[ -d "$t" ] && [ ! -L "$t" ] && mv "$t" "$t.bak"
+			ln -sfn "$D/obsidian/Neo" "$t"
+			a=$v/.obsidian/appearance.json
+			[ -s "$a" ] || echo '{}' >"$a"
+			jq '. + {cssTheme: "Neo", theme: "moonstone"}' "$a" >"$a.new" && mv "$a.new" "$a"
+			echo "themed $v"
+		done <<<"$vaults"
+		echo "restart Obsidian if it's open"
+	fi
+
+	step "Discord: Neo theme in Vencord"
+	vs=~/.config/Vencord/settings/settings.json
+	if ! command -v discord >/dev/null; then
+		skip "Discord isn't installed"
+	elif [ ! -e "$vs" ]; then
+		skip "Vencord isn't set up: run  neo-apps install, open Discord once, then run this again"
+	else
+		# the theme file is already stowed in, this just switches it on
+		jq '.enabledThemes = ((.enabledThemes // []) + ["neo.theme.css"] | unique)' "$vs" >"$vs.new" && mv "$vs.new" "$vs"
+		echo "turned on; restart Discord (quit it fully first, or it saves over this)"
+	fi
+
+	cat <<'EOF'
+
+Left for you:
+  - Discord: Settings → Appearance → Light, once.
+  - The first time an app saves a password, gnome-keyring asks for a new keyring password:
+    leave it blank so it never asks again.
+EOF
+}
+
+case ${1:-apply} in
+apply) apply_themes ;;
+install) install_apps ;;
+-h | --help) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//' ;;
+*)
+	sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//' >&2
+	exit 1
+	;;
+esac

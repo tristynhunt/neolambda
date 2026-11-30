@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=superfile
+GenericName=File Manager
+Comment=Browse your files in the terminal
+Exec=kitty --class superfile -e spf %F
+Terminal=false
+Icon=system-file-manager
+Categories=System;FileTools;FileManager;
+Keywords=files;folders;spf;explorer;
+MimeType=inode/directory;
